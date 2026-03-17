@@ -1,0 +1,83 @@
+-- Aphex Twin style ambient chord progression
+-- Inspired by "Rhubarb", "Lichen", "Avril 14th" aesthetic
+-- Soft, heavily reverbed pad with dense harmonic voicings
+--
+-- Progression: Am9 -> Fmaj9 -> Cmaj9 -> Em7
+-- Each chord lasts 4 cycles (slow 16 over 4 chords)
+
+-- ============================================================
+-- TOP LAYER: airy upper harmonics, panned wide and drifting
+-- ============================================================
+d1 $ slow 16
+   $ s "superpad"
+   # note (slowcat [
+       "[a4 c5 e5 g5 b5]",   -- Am9
+       "[f4 a4 c5 e5 g5]",   -- Fmaj9
+       "[c4 e4 g4 b4 d5]",   -- Cmaj9
+       "[e4 g4 b4 d5]"       -- Em7
+     ])
+   # room 0.93
+   # size 0.97
+   # gain 0.7
+   # lpf (slow 32 $ range 900 2200 sine)
+   # pan (slow 27 sine)
+   # orbit 1
+
+-- ============================================================
+-- MID LAYER: warm body, slight pan offset
+-- ============================================================
+d2 $ slow 16
+   $ s "superpad"
+   # note (slowcat [
+       "[a3 c4 e4 g4]",      -- Am9 (rootless voicing)
+       "[f3 a3 c4 e4]",      -- Fmaj9
+       "[c3 e3 g3 b3]",      -- Cmaj9
+       "[e3 g3 b3 d4]"       -- Em7
+     ])
+   # room 0.9
+   # size 0.94
+   # gain 0.78
+   # lpf (slow 48 $ range 500 1100 sine)
+   # pan (slow 19 $ range 0.3 0.7 sine)
+   # orbit 2
+
+-- ============================================================
+-- BASS LAYER: deep, heavy, low-passed sub-pad foundation
+-- ============================================================
+d3 $ slow 16
+   $ s "superpad"
+   # note (slowcat [
+       "[a2 e3]",            -- Am root + fifth
+       "[f2 c3]",            -- F root + fifth
+       "[c2 g2]",            -- C root + fifth
+       "[e2 b2]"             -- E root + fifth
+     ])
+   # room 0.88
+   # size 0.9
+   # gain 0.88
+   # lpf 420
+   # pan 0.5
+   # orbit 3
+
+-- ============================================================
+-- OPTIONAL: gentle high shimmer (subtle, use if desired)
+-- ============================================================
+-- d4 $ slow 16
+--    $ s "superpad"
+--    # note (slowcat [
+--        "[b5 e6]",
+--        "[g5 c6]",
+--        "[d5 g5]",
+--        "[d5 f#5]"
+--      ])
+--    # room 0.97
+--    # size 0.99
+--    # gain 0.4
+--    # lpf 4000
+--    # pan (slow 13 $ range 0.1 0.9 sine)
+--    # orbit 4
+
+-- ============================================================
+-- STOP ALL
+-- ============================================================
+-- hush
